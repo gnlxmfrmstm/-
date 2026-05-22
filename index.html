@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Proof Club</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="앱 요약">
+        <div>
+          <p class="eyebrow">Study Proof Club</p>
+          <h1>오늘의 공부 인증</h1>
+        </div>
+        <div class="date-panel">
+          <label for="active-date">날짜</label>
+          <input id="active-date" type="date" />
+        </div>
+      </section>
+
+      <section class="control-band" aria-label="설정">
+        <form id="member-form" class="member-form">
+          <label for="member-name">친구 추가</label>
+          <div class="input-row">
+            <input id="member-name" type="text" placeholder="이름" maxlength="16" />
+            <button type="submit">추가</button>
+          </div>
+        </form>
+        <div class="fine-control">
+          <label for="fine-amount">미인증 벌금</label>
+          <div class="money-input">
+            <input id="fine-amount" type="number" min="0" step="500" />
+            <span>원</span>
+          </div>
+        </div>
+        <button id="seed-demo" class="ghost-button" type="button">예시 친구 넣기</button>
+      </section>
+
+      <section class="stats-grid" aria-label="월간 현황">
+        <article class="stat-card">
+          <span class="stat-label">오늘 인증</span>
+          <strong id="today-proof-count">0명</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">오늘 휴식</span>
+          <strong id="today-rest-count">0명</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">오늘 미인증 벌금</span>
+          <strong id="today-fine-total">0원</strong>
+        </article>
+        <article class="stat-card rest-leader">
+          <span class="stat-label">이번 달 휴식 최다</span>
+          <strong id="rest-leader">-</strong>
+        </article>
+      </section>
+
+      <section class="status-section" aria-label="오늘 상태별 현황">
+        <div class="section-head">
+          <h2>오늘 상태별 현황</h2>
+          <span id="week-label"></span>
+        </div>
+        <div class="status-columns">
+          <article class="status-column proof">
+            <h3>인증 완료</h3>
+            <ul id="proof-list"></ul>
+          </article>
+          <article class="status-column rest">
+            <h3>휴식</h3>
+            <ul id="rest-list"></ul>
+          </article>
+          <article class="status-column missing">
+            <h3>미인증</h3>
+            <ul id="missing-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="board-section" aria-label="친구별 인증">
+          <div class="section-head">
+            <h2>친구별 상태</h2>
+            <span id="member-count">0명</span>
+          </div>
+          <div id="member-board" class="member-board"></div>
+          <p id="empty-state" class="empty-state">친구를 추가하면 오늘의 인증 보드가 시작됩니다.</p>
+        </section>
+
+        <aside class="summary-section" aria-label="월간 정산">
+          <div class="section-head">
+            <h2>월간 정산</h2>
+            <span id="month-label"></span>
+          </div>
+          <div id="monthly-list" class="monthly-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="member-card-template">
+      <article class="member-card">
+        <div class="member-card-head">
+          <div>
+            <h3 class="member-name"></h3>
+            <p class="member-status"></p>
+          </div>
+          <button class="icon-button remove-member" type="button" title="친구 삭제" aria-label="친구 삭제">x</button>
+        </div>
+
+        <div class="photo-slot">
+          <img class="proof-preview" alt="공부 인증 사진" />
+          <span class="photo-placeholder">사진 없음</span>
+        </div>
+
+        <div class="action-grid">
+          <label class="file-button">
+            <input class="proof-input" type="file" accept="image/*" />
+            인증 사진
+          </label>
+          <button class="rest-button" type="button">휴식</button>
+          <button class="clear-button" type="button">초기화</button>
+        </div>
+
+        <textarea class="study-note" rows="3" maxlength="160" placeholder="공부한 내용"></textarea>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
